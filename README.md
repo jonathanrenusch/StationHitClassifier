@@ -2,7 +2,7 @@
 
 ## 🚀 About
 This repository contains the results of a study on Graph Neural Network (GNN) for binary hit classification in the muon spectrometer of the [ATLAS experiment](https://atlas.cern/) based at CERN (Geneva, Switzerland). 
-The work was carried out as part of a dedicated work package within the [Next Generation Trigger Project](https://nextgentriggers.web.cern.ch/), an initiative involving multiple LHC experiments to explore innovative trigger solutions for future collider conditions. Our specific task focuses on improving the processing speed of muon tracking within the [ATLAS Event Filter](https://atlas.cern/Discover/Detector/Trigger-DAQ) to ensure efficient operation under the challenging high pile-up and increased bunch crossing rates expected at the High Luminosity LHC, while maintaining excellent trigger efficiency and event reconstruction quality.
+The work was carried out as part of a dedicated work package within the [Next Generation Trigger Project](https://nextgentriggers.web.cern.ch/), an initiative involving multiple LHC experiments funded by the Eric Schmidt foundation to explore innovative trigger solutions for future collider conditions. Our specific task focuses on improving the processing speed of muon tracking within the [ATLAS Event Filter](https://atlas.cern/Discover/Detector/Trigger-DAQ) to ensure efficient operation under the challenging high pile-up and increased bunch crossing rates expected at the High Luminosity LHC, while maintaining excellent trigger efficiency and event reconstruction quality.
 
 ## 📖 Quick Guide:
 
