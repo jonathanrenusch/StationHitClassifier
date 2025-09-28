@@ -1,0 +1,77 @@
+model: 
+  model_name: MultiheadEdgeConvAttentionModel
+  num_features: 6
+  num_blocks: 2
+  fourier_scales: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+  fourier_base: 3
+  activation_linear: Softplus
+  hidden_channels_EdgeConv: 64
+  dropout_EdgeConv: 0.1
+  heads_EdgeConv: 4
+  num_layers_EdgeConv: 2
+  activation_EdgeConv: Mish
+  attn_heads: 4
+  attn_dim_model: 32
+  attn_dropout: 0.2
+  attn_linear_dropout1: 0.2
+  attn_linear_dropout2: 0.2
+  attn_linear_activation: LeakyReLU
+  attn_d_hidden_linear: null
+  n_hidden_dense_layers: 2
+  n_hidden_dense_channels: 1024
+  dense_dropout: 0.1
+  dense_act: Softplus
+  final_sigmoid: false
+  normalization_stats: <path/to/your/norm_stats.npy>
+  n_node_features: 6
+  variables_to_normalize:
+    localPositionX: 0
+    localPositionY: 1
+    localPositionZ: 2
+    id_stationIndex: 3
+    driftR: 4         
+    relative_layer: 5          
+  variables_to_normalize_mean:
+    localPositionX: 0
+    localPositionY: 1
+    localPositionZ: 2
+  variables_to_normalize_max:
+    id_stationIndex: 3
+    driftR: 4  
+
+
+data: 
+  train_path: <path/to/your/train_data.pt>
+  val_path: <path/to/your/val_data.pt>
+  test_path: <path/to/your/test_data.pt>
+  num_workers: 12
+
+  
+train: 
+  checkpoint_path: null
+  experiment_dir: <path/to/your/experiment_dir>
+  accelerator: gpu
+  strategy: "auto"
+  devices: [0]
+  metric_callbacks: val_auc_epoch
+  max_epochs: 500
+  num_nodes: 1
+  precision: 32-true
+  batch_size: 1024
+  gradient_clip_val: null
+  gradient_clip_algorithm: null
+  learning_rate: 0.001
+  find_lr: null
+  lr_scheduler_patience: 3
+  early_stopping_patience: 10
+  loss_name: BCEWithLogitsLoss
+  optimizer_name: AdamW
+  weight_decay: 0.00001
+  momentum: 0.001
+  lr_scheduler_name: ReduceLROnPlateau
+
+comet: 
+  use_comet: false 
+  project_name: final_benchmarking
+  # exp_name: MultiheadEdgeConvAttentionModel
+  exp_name: debugging

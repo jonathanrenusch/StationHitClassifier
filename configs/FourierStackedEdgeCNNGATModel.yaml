@@ -1,0 +1,75 @@
+model: 
+  model_name: FourierStackedEdgeCNNGATModel
+  fourier_scales: [-3, -2, -1, 0, 1, 2, 3]
+  EdgeCNN_act: GELU
+  GAT_act: SELU
+  Dense_act: GELU
+  gat_dropout: 0.3
+  dense_dropout: 0.1
+  edge_cnn_dropout: 0.3
+  hidden_edge_ccn_channels: 512
+  n_edge_cnn_layers: 2
+  hidden_gat_channels: 128
+  n_gat_layers: 6
+  n_attention_heads: 2
+  n_hidden_dense_layers: 4
+  n_hidden_dense_channels: 512
+  fourier_base: 3
+  final_sigmoid: null
+  add_self_loops: null
+  # normalization_stats: <path/to/your/norm_stats.npy>
+  normalization_stats: /home/iwsatlas1/jrenusch/master_thesis/data/GAT_ONNX_studies/isolation_vs_density/norm_stats_6features.npy
+  n_node_features: 6
+  variables_to_normalize:
+    localPositionX: 0
+    localPositionY: 1
+    localPositionZ: 2
+    id_stationIndex: 3
+    driftR: 4         
+    relative_layer: 5          
+  variables_to_normalize_mean:
+    localPositionX: 0
+    localPositionY: 1
+    localPositionZ: 2
+  variables_to_normalize_max:
+    id_stationIndex: 3
+    driftR: 4  
+
+
+data: 
+  train_path: <path/to/your/train_data.pt>
+  val_path: <path/to/your/val_data.pt>
+  test_path: <path/to/your/test_data.pt>
+  num_workers: 12
+
+
+  
+train: 
+  checkpoint_path: null
+  experiment_dir: <path/to/your/experiment_dir>
+  accelerator: gpu
+  strategy: auto
+  devices: [0]
+  metric_callbacks: val_auc_epoch
+  max_epochs: 500
+  num_nodes: 1
+  precision: 32-true
+  batch_size: 1024
+  gradient_clip_val: null
+  gradient_clip_algorithm: null
+  learning_rate: 0.001
+  find_lr: false
+  lr_scheduler_patience: 3
+  early_stopping_patience: 10
+  loss_name: BCEWithLogitsLoss
+  optimizer_name: RMSprop
+  weight_decay: 7.69107473350637e-06
+  momentum: 0.001
+  lr_scheduler_name: ReduceLROnPlateau
+
+
+comet: 
+  use_comet: false 
+  project_name: final_benchmarking
+  # exp_name: FourierStackedEdgeCNNGATModel
+  exp_name: debugging
